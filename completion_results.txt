@@ -1,0 +1,18 @@
+Section 6 verified. Zero four-minors: 1258, 2347, 2368, 3567, 4568
+W has 49 positive minors and 7 zeros. C has extrema 1 and 47.
+Ordered maximal minors of Z: [1, 5, 1, 3, 3, 2, 1, 1]
+All admissible [I4 | X] within the stated boxes.
+Entry bound 2
+n = 5 {'inputs': 32, 'anchor zeros': 0, 'contacts': 32, 'two positive ranks': 0, 'empty right arc': 32, 'positive P,Q': 0, 'final minors': 192}
+Entry bound 2
+n = 6 {'inputs': 4294, 'anchor zeros': 1260, 'contacts': 8588, 'two positive ranks': 0, 'empty right arc': 5977, 'positive P,Q': 0, 'final minors': 51528, 'deletions': 2446}
+Entry bound 2
+n = 7 {'inputs': 50652, 'anchor zeros': 15916, 'contacts': 151956, 'two positive ranks': 0, 'empty right arc': 95280, 'positive P,Q': 38508, 'deletions': 39095, 'final minors': 1418256}
+Entry bound 1
+n = 8 {'inputs': 10, 'anchor zeros': 6, 'contacts': 40, 'two positive ranks': 0, 'empty right arc': 20, 'positive P,Q': 16, 'deletions': 13, 'final minors': 560}
+Seeded walks, 200 inputs per rank and length.
+n = 9 {'inputs': 1200, 'anchor zeros': 0, 'contacts': 6000, 'two positive ranks': 232, 'empty right arc': 4234, 'positive P,Q': 2090, 'final minors': 152800, 'deletions': 1176}
+n = 10 {'inputs': 1400, 'anchor zeros': 0, 'contacts': 8400, 'two positive ranks': 442, 'empty right arc': 5700, 'positive P,Q': 2990, 'final minors': 339200, 'deletions': 1604}
+n = 11 {'inputs': 1600, 'anchor zeros': 0, 'contacts': 11200, 'two positive ranks': 652, 'empty right arc': 7640, 'positive P,Q': 3749, 'final minors': 726400, 'deletions': 2606}
+Variation test: 391250 matrices, 4326 admissible. All comparisons passed.
+PASS

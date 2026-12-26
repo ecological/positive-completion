@@ -1,0 +1,1031 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!52!black]{hyperref}
+\hypersetup{pdftitle={Positive Completion of Four-Planes in the Tree Amplituhedron},
+pdfauthor={Randal Pope},pdfsubject={Positive Grassmannians and the tree amplituhedron},
+pdfkeywords={amplituhedron, positive completion, sign variation, positroid tilings}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\vmax}{\overline{\operatorname{var}}}
+\newcommand{\Ar}{\mathcal A_r}
+\newcommand{\Fr}{\mathcal F_r}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\title{\vspace{-2.5em}Positive Completion of Four-Planes\\in the Tree Amplituhedron}
+\author{Randal Pope}
+\date{December 25, 2026 \quad$\cdot$\quad Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every four-plane satisfying the tree-level sign-flip conditions with $r$ flips lies in a positive $(r+4)$-plane, and no smaller positive plane contains it. This answers Question~8.25(2) of Galashin's tree-level origami paper and the $m=4$ case of a question of Arkani-Hamed, Thomas and Trnka. We give two proofs. A short proof uses Galashin's ambient tiling theorem. An independent induction moves a column until a determinant vanishes, splits the configuration and glues the resulting orthogonal planes. We characterize the sign-flip region by sign variation, identify the interior for all positive external data and prove the geometric equivalence proposed by Dian and Heslop in the maximal tree case $m=4$, $k=n-4$, after forgetting orientation. Finally, a single collection of positroid cells that tiles for every positive choice of external data induces a tiling of the ambient region.
+\end{abstract}
+
+\section{Introduction}
+\subsection{Positive completion}
+A $d$-plane in $\R^n$ is \emph{positive} if a matrix whose rows form a basis has all its ordered maximal minors positive. It is \emph{nonnegative} if such a matrix has all its ordered maximal minors nonnegative. Write $\Gr_{>0}(d,n)$ and $\Gr_{\geq 0}(d,n)$ for these sets of planes. The zero plane belongs to both. For $x\in\R^n$ let $\var(x)$ count sign changes after deleting zeros, and let $\vmax(x)$ be the largest count obtained by assigning signs to all zeros.
+
+Fix $n\geq4$ and $0\leq r\leq n-4$. Put $\eps=(-1)^{r+1}$ and $s=n-4-r$. Represent a four-plane $V\subset\R^n$ by a $4\times n$ matrix with row space $V$. Extend its columns $v_1,\ldots,v_n\in\R^4$ by $v_{i+n}=\eps v_i$ to all $i\in\mathbb Z$. Write $[a\,b\,c\,d]$ for the determinant of four vectors and $[i\,j\,k\,l]=[v_i\,v_j\,v_k\,v_l]$ for indices. Let $\Ar$ consist of the four-planes with a representative satisfying
+\begin{align}
+[i\ \,i{+}1\ \,j\ \,j{+}1]&>0
+   \qquad (i\in\mathbb Z,\ i+2\leq j\leq i+n-2),\tag{1}\\
+\var\big([1\,2\,3\,4],[1\,2\,3\,5],\ldots,[1\,2\,3\,n]\big)&=r.\tag{2}
+\end{align}
+This is Galashin's region $\mathcal A^{\rm flip}_{k-2,n}$ with $k=r+2$ [5, Definition 8.2].
+
+\begin{theorem}
+Let $V\in\Ar$.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $V^\perp$ contains a positive $r$-plane.
+\item $V$ is contained in a positive $(r+4)$-plane.
+\item No positive plane of dimension less than $r+4$ contains $V$.
+\end{enumerate}
+\end{theorem}
+Part (ii) answers [5, Question 8.25(2)] affirmatively. In matrix terms, one can append $r$ rows to the four given rows so that all ordered maximal minors are positive. Extend the given rows to a basis of the plane in (ii). The maximal minors have one sign. If negative, reverse one of the added rows. When $r=0$, the minor $[1\,2\,3\,4]$ is already positive.
+
+\subsection{The sign-flip description for fixed external data}
+Fix a positive \((r+4)\)-plane \(Z\). For \(C\in\Gr_{\ge0}(r,n)\) set
+\[
+ \Phi_Z(C)=Z\cap C^\perp,\qquad
+ \Ar(Z)=\{V\in\Ar: V\subseteq Z\}.
+\]
+The sign-variation bounds of Lemma~4 below give \(C\cap Z^\perp=0\).
+Thus \(\Phi_Z(C)\) is a four-plane and depends continuously on \(C\).
+The image \(\Phi_Z(\Gr_{\ge0}(r,n))\subseteq\Gr(4,Z)\) is the tree
+amplituhedron with external data \(Z\) in the orthogonal formulation
+of [9, \S3.2].
+
+\begin{theorem}
+For any positive \((r+4)\)-plane \(Z\),
+\[
+ \Phi_Z\bigl(\Gr_{>0}(r,n)\bigr)=\Ar(Z),\qquad
+ \Phi_Z\bigl(\Gr_{\ge0}(r,n)\bigr)=\overline{\Ar(Z)}.
+\]
+Moreover, \(\Ar(Z)\) is the interior of \(\Phi_Z(\Gr_{\ge0}(r,n))\)
+in \(\Gr(4,Z)\).
+\end{theorem}
+
+Parisi, Sherman-Bennett and Williams proved the earlier $m=2$ version of the sign-flip characterization for fixed positive external data [12, Theorem~5.1]. Their Corollary~5.3 gives the closure formula in the orthogonal coordinates used here. Theorem~2 gives the $m=4$ characterization, including the exact interior and the image of the positive Grassmannian.
+
+\subsection{Background}
+Arkani-Hamed and Trnka introduced the tree amplituhedron [2]. The sign-flip description in (1)--(2) is due to Arkani-Hamed, Thomas and Trnka [1]. Immediately after (9.4) in [1] they ask whether an $m\times n$ matrix satisfying the winding or flip criteria can always be completed by adding $k$ rows to obtain positive maximal minors. For $m=2$ they sketch an approach that moves a column towards its neighbours. Our second proof uses such a move followed by a split.
+
+Dian and Heslop [3, \S3.3, footnote 4] record the completion statement as a conjecture. In the maximal tree case they also propose a description of the region by a positive $r$-plane and an alternating positive $s$-plane [3, (3.29)]. They establish one inclusion and verify the converse for $n=6$ and $r=1$ [3, \S5.1]. In the four-dimensional setting the missing inclusion follows from parts (i) and (ii) of Theorem~1. See Corollary~16.
+
+Karp and Williams [9, Problem 3.14(ii)] ask whether the bound $\vmax(x)\leq l-1$ on every nonzero vector of a subspace $V$ guarantees a positive $l$-plane containing $V$. Galashin's example with $l=3$ and $n=6$ in [9, Remark 3.15] gives a negative answer in general. In $\Ar$ the variation is bounded below as well as above, as shown in Corollary~15.
+
+\subsection{The two proofs}
+Section~2 reduces Theorem~1 to showing that every $V\in\Ar$ is orthogonal to a nonnegative $r$-plane. Section~3 deduces this from Galashin's ambient tiling theorem [5, Corollary 8.19]. Section~4 proves it by induction on $n$, independently of tilings. Section~5 proves Theorem~2 and the other consequences. Either proof of Theorem~1 suffices for the general transfer of tilings in Proposition~18. Only Corollary~19, which recovers Galashin's own ambient BCFW tilings, requires the independent proof. Using Section~3 there would assume the very tiling result being recovered. Section~6 gives a worked example and Section~7 describes the exact checks.
+
+\section{Preliminaries}
+\subsection{Totally positive matrices near the identity}
+Let $H$ be the $n\times n$ matrix with ones on the two diagonals next to the main diagonal and zeros elsewhere. Put $S_t=\exp(tH)$. Then $S_t$ is symmetric and $S_t\to I$ as $t\to0$.
+
+\begin{lemma}
+Every minor of $S_t$ is positive for $t>0$. Consequently, if $W$ is a $d\times n$ matrix of rank $d$ with nonnegative maximal minors, all maximal minors of $WS_t$ are positive.
+\end{lemma}
+\begin{proof}
+The matrix of $d\times d$ minors of $S_t$ is $\exp(tH_d)$, where $H_d$ acts on $\bigwedge^d\R^n$ by
+\[
+x_1\wedge\cdots\wedge x_d\longmapsto
+\sum_{i=1}^d x_1\wedge\cdots\wedge Hx_i\wedge\cdots\wedge x_d.
+\]
+For $J=\{j_1<\cdots<j_d\}$ write $e_J=e_{j_1}\wedge\cdots\wedge e_{j_d}$. Then $H_de_J$ is the sum of $e_{J'}$ over sets $J'$ obtained from $J$ by moving one element to an unoccupied neighbouring place. Such a move preserves order and contributes no sign. The entries of $H_d$ are nonnegative. Any $d$-subset can be reached from any other by such moves, so every entry of $\exp(tH_d)$ is positive. By Cauchy--Binet each maximal minor of $WS_t$ is a sum of products of a maximal minor of $W$ and a minor of $S_t$. All terms are nonnegative and at least one is positive.
+\end{proof}
+
+In particular $\Gr_{>0}(d,n)$ is dense in $\Gr_{\geq0}(d,n)$. This device is standard. Compare the cyclic shift flow in [6, Lemma 3.5] and the tridiagonal group in [10, \S5.2].
+
+
+\subsection{Sign variation}
+Let $D=\operatorname{diag}(1,-1,1,\ldots,(-1)^{n-1})$. For a subspace $X\subset\R^n$ write $XD$ for its image under $x\mapsto xD$.
+
+\begin{lemma}
+Let $C$ be a $d$-plane in $\R^n$, and let $x\in\R^n$ be nonzero.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\var(x)+\vmax(xD)=n-1$.
+\item $C$ is positive if and only if $C^\perp D$ is positive, and nonnegative if and only if $C^\perp D$ is nonnegative.
+\item If $C$ is positive, then $\vmax(x)\leq d-1$ for $x\in C$, and $\var(x)\geq d$ for $x\in C^\perp$.
+\item If $C$ is nonnegative, then $\var(x)\leq d-1$ for $x\in C$, and $\vmax(x)\geq d$ for $x\in C^\perp$.
+\item $\vmax(xS_t)\leq\var(x)$ for $t>0$.
+\end{enumerate}
+\end{lemma}
+These facts go back to Gantmakher and Krein. See [8, Theorem 1.1] and [9, Lemma 3.3 and Theorem 3.4]. We include short proofs.
+\begin{proof}
+(a) If $x$ has no zeros, each step changes sign in exactly one of $x$ and $xD$. In general $\vmax(xD)$ is the maximum of $n-1-\var(x')$ over all assignments of signs to the zeros of $x$. The minimum of $\var(x')$ is $\var(x)$, attained by extending a neighbouring nonzero sign across each zero run.
+
+(b) Write $\Delta_J$ for the maximal minor on the ordered column set $J$. Complementary minors of basis matrices satisfy
+\[
+ \Delta_J(C^\perp)=c\,(-1)^{\sum_{j\in J}j}\Delta_{[n]\setminus J}(C)
+\]
+for a constant $c\neq0$. Multiplication by $D$ cancels these signs up to a common factor.
+
+(c) For $x\in C$ suppose $\vmax(x)\geq d$. Reversing $x$ if necessary, take $j_0<\cdots<j_d$ with $(-1)^i x_{j_i}\geq0$ for all $i$. Let $M$ be a basis matrix of $C$ with positive maximal minors and $J=\{j_0,\ldots,j_d\}$. Since $x$ is a row combination of $M$,
+\[
+ \sum_{i=0}^d(-1)^i x_{j_i}\Delta_{J\setminus\{j_i\}}(M)=0.
+\]
+All terms are nonnegative, so $x_{j_i}=0$ for all $i$. Any $d$ columns of $M$ are independent, giving $x=0$, a contradiction. For $x\in C^\perp$, the vector $xD$ belongs to the positive $(n-d)$-plane $C^\perp D$. Thus $\vmax(xD)\leq n-d-1$ and (a) gives the second assertion.
+
+(d) For small $t>0$ the nonzero entries of $x\in C$ keep their signs in $xS_t$. The plane $CS_t$ is positive by Lemma~3, so $\var(x)\leq\var(xS_t)\leq d-1$ by (c). The second assertion follows by alternating the orthogonal complement as in (c).
+
+(e) Put $q=\var(x)$. Partition $[n]$ into $q+1$ consecutive intervals, each containing nonzero entries, all of one sign. Let $A$ be the $(q+1)\times n$ matrix whose $i$th row agrees with $(|x_1|,\ldots,|x_n|)$ on the $i$th interval and vanishes elsewhere. Its rank is $q+1$ and its maximal minors are nonnegative. By Lemma~3 the row space of $AS_t$ is positive. It contains $xS_t\ne0$, so (c) gives the bound.
+\end{proof}
+
+\subsection{Strict feasibility}
+\begin{lemma}
+Let $m+d\leq n$ and let $\mathcal F_d$ be the set of $X\in\Gr(m,n)$ for which $X^\perp$ contains a nonnegative $d$-plane. Then $\mathcal F_d$ is closed and its interior consists exactly of the $X$ for which $X^\perp$ contains a positive $d$-plane.
+\end{lemma}
+\begin{proof}
+Let $X_i\to X$ with nonnegative $d$-planes $W_i\subset X_i^\perp$. By compactness of $\Gr_{\geq0}(d,n)$ a subsequence of the $W_i$ converges to a nonnegative $d$-plane orthogonal to $X$. This proves closedness.
+
+If $X^\perp$ contains a positive $d$-plane $W$, its orthogonal projection to $(X')^\perp$ for $X'$ sufficiently close to $X$ is a $d$-plane close to $W$, hence positive. Thus $X$ is an interior point.
+
+Conversely let $X$ be an interior point. For small $t>0$ we have $XS_t\in\mathcal F_d$, so there is a rank-$d$ frame $W$ with nonnegative maximal minors and $(XS_t)W^{\mathsf T}=0$. Symmetry gives $X(WS_t)^{\mathsf T}=0$. Lemma~3 makes the row space of $WS_t$ positive.
+\end{proof}
+
+\subsection{Counting sign changes}
+In this subsection $\eps$ is either sign. Assume $v_1,\ldots,v_n\in\R^4$ satisfy (1) with $v_{i+n}=\eps v_i$, $n\geq4$. The bivectors $v_i\wedge v_{i+1}$ are unchanged by shifting $i$ by $n$, so they belong to the edges of an $n$-cycle. Identifying $\bigwedge^4\R^4$ with $\R$ by the determinant, (1) says that
+\[
+ (v_i\wedge v_{i+1})\wedge(v_j\wedge v_{j+1})=[i\ \,i{+}1\ \,j\ \,j{+}1]
+\]
+is positive for any two disjoint edges. There are $n(n-3)/2$ such tests.
+
+For an edge $(v_i,v_{i+1})$ and an anchor $v_l$, $i+2\le l\le i+n-1$, consider the list
+\[
+ [i\ \,i{+}1\ \,l\ \,j],\qquad
+ j=l+1,\ldots,i+n-1,\quad i+n+2,\ldots,l+n-1. \tag{3}
+\]
+Here we take the $n-3$ labels following the anchor in one turn, skipping the two labels of the edge. The list in (2) belongs to the edge $(v_1,v_2)$ and anchor $v_3$.
+
+\begin{lemma}
+All lists (3), for all edges and anchors, have the same number $f$ of sign changes, and $\eps=(-1)^{f+1}$. No zero is a first or last entry. The two neighbours of a zero are nonzero with opposite signs.
+\end{lemma}
+\begin{proof}
+Fix the edge. Its vectors are independent by (1). Project to the plane $\R^4/\langle v_i,v_{i+1}\rangle$ with area form $\omega(x,y)=[v_i\,v_{i+1}\,x\,y]$. Let $w_1,w_2,\ldots$ be the images of the vectors following $v_{i+1}$, skipping the edge labels at every turn. Then $w_1$ is the image of $v_{i+2}$ and $w_{k+n-2}=\eps w_k$. Every $\omega(w_k,w_{k+1})$ is positive by (1), including the step across the omitted pair, where
+\[
+ [i\ \,i{+}1\ \,i{+}n{-}1\ \,i{+}n{+}2]
+ =\eps^2[i\ \,i{+}1\ \,i{-}1\ \,i{+}2]=[i{-}1\ \,i\ \,i{+}1\ \,i{+}2]>0.
+\]
+Each direction therefore turns counterclockwise through an angle in $(0,\pi)$. The total turn from $w_k$ to $w_{k+n-2}=\eps w_k$ is $M\pi$ for an integer $M\ge1$ independent of $k$, since the increments are periodic. Thus $(-1)^M=\eps$.
+
+The list anchored at $w_k$ consists of $\omega(w_k,w_{k+1}),\ldots,\omega(w_k,w_{k+n-3})$. Its signs are those of $\sin\phi_1,\ldots,\sin\phi_{n-3}$ for angles
+$0<\phi_1<\cdots<\phi_{n-3}<M\pi$ with all gaps, including the end gaps, less than $\pi$. Each interval $(0,\pi),(\pi,2\pi),\ldots,((M-1)\pi,M\pi)$ is visited. Any multiple of $\pi$ occurs between visits to the adjacent intervals. Thus $f=M-1$, with the stated behaviour of zeros.
+
+Finally, for $i+3\le j\le i+n-1$,
+\[
+ [i{+}1\ \,i{+}2\ \,i{+}n\ \,j{+}n]
+ =\eps^2[i{+}1\ \,i{+}2\ \,i\ \,j]=[i\ \,i{+}1\ \,i{+}2\ \,j].
+\]
+The edge $(v_{i+1},v_{i+2})$ with anchor $v_{i+n}$ therefore gives the same list as the edge $(v_i,v_{i+1})$ with anchor $v_{i+2}$. Hence $f$ is independent of the edge.
+\end{proof}
+In particular a list satisfying (1) with either sign describes a point of $\mathcal A_f$, where $f$ can be read from any list (3).
+
+\subsection{Openness and alternation}
+\begin{lemma}
+The set $\Ar$ is open in $\Gr(4,n)$. If $V\in\Ar$, then $VD\in\mathcal A_s$, where $s=n-4-r$.
+\end{lemma}
+\begin{proof}
+Condition (1) consists of finitely many strict inequalities. By Lemma~6 a zero of (2) is isolated with neighbours of opposite signs. A small perturbation preserves the signs of all nonzero entries and leaves exactly one change between the neighbours of each former zero. This proves openness.
+
+The columns $v'_j=(-1)^{j-1}v_j$ of $VD$ extend with the sign $(-1)^{s+1}$, since $(-1)^n\eps=(-1)^{s+1}$. Hence the formula for $v'_j$ holds for all integer indices. Each edge bivector acquires a minus sign, so (1) persists. Writing $a_j=[1\,2\,3\,j]$, the entries of (2) for $VD$ are $(-1)^j a_j$. Between successive nonzero entries at $i,j$ there is one change across the two lists together if $j=i+1$. If $j=i+2$ both lists change sign, since $a_i$ and $a_j$ have opposite signs. In either case their counts add to $j-i$. Summing gives $n-4$ and proves $VD\in\mathcal A_s$.
+\end{proof}
+The correspondence $V\mapsto VD$ appears in [3, (3.13)]. A different map based on the parity duality of [7] appears in [5, Remark 8.28].
+
+\subsection{Reduction to nonnegative planes}
+From now on $\Fr$ denotes the set of Lemma~5 for $m=4$.
+\begin{proposition}
+Fix $n$. If $\Ar\subset\Fr$ for every $0\le r\le n-4$, then Theorem~1 holds for this $n$.
+\end{proposition}
+\begin{proof}
+(i) By Lemma~7 the open set $\Ar$ lies in the interior of $\Fr$. Apply Lemma~5.
+
+(ii) By Lemma~7 and part (i) applied to $VD\in\mathcal A_s$, there is a positive $s$-plane $B$ orthogonal to $VD$. Then $Z=(BD)^\perp=B^\perp D$ has dimension $n-s=r+4$ and contains $V$. It is positive by Lemma~4(b).
+
+(iii) The vector $x=([1\,2\,3\,j])_{j=1}^n$ lies in $V$. It begins with three zeros followed by a nonzero entry, and the remaining list has $r$ sign changes. Assign alternating signs backwards to the three zeros, beginning next to $[1\,2\,3\,4]$ with its opposite sign. Thus $\vmax(x)\ge r+3$. If $V$ lies in a positive $d$-plane, then $r+3\le d-1$ by Lemma~4(c).
+\end{proof}
+
+\section{First proof via ambient tilings}
+By [5, Corollary 8.19] the region $\Ar$ admits a tiling by ambient tiles. Their union is dense in $\Ar$ [5, Definition 7.7(c)]. By [5, (8.3)] each four-plane in a tile is orthogonal to a nonnegative $r$-plane. Thus the union lies in $\Fr$, which is closed by Lemma~5. It follows that $\Ar\subset\Fr$ for every $0\le r\le n-4$. Proposition~8 proves Theorem~1.
+
+
+\section{Second proof by induction on the number of columns}
+
+\begin{proposition}
+$\Ar\subseteq\Fr$ for all $n\ge 4$ and $0\le r\le n-4$.
+\end{proposition}
+
+Together with Proposition~8 this gives a proof of Theorem~1 that uses no tiling theorem.
+We argue by induction on $n$. For $r=0$ there is nothing to prove, since the zero plane
+is nonnegative. This covers $n=4$. From now on let $n\ge 5$ and $r\ge 1$, and suppose
+that the proposition holds for all smaller numbers of columns.
+
+A \emph{witness} for a list $v_1,\ldots,v_n$ of vectors in $\R^4$ is an $r\times n$
+matrix $W=(w_{ki})$ of rank $r$ with nonnegative maximal minors such that
+$\sum_i w_{ki}v_i=0$ for every row $k$. So $V\in\Fr$ means that the columns of $V$
+have a witness.
+
+\subsection{Generic four-planes}
+Call $V$ \emph{generic} if
+\begin{enumerate}[label=(G\arabic*),leftmargin=*,nosep]
+\item all $4\times 4$ minors of $V$ are nonzero, and
+\item the ratios $[1\,2\,j\,j{+}1]/[1\,3\,j\,j{+}1]$, $4\le j\le n-1$, are pairwise distinct.
+\end{enumerate}
+After denominators have been cleared, these conditions say that finitely many polynomials
+do not vanish at $V$. None of the polynomials is identically zero. Indeed, for the matrix
+with columns $(1,j,j^2,j^3)^{\mathsf T}$ all four-minors are nonzero Vandermonde
+determinants, and the ratio in (G2) is $(j-1)/(2(j-3))$, which is strictly decreasing
+in $j$. So the generic four-planes are dense. Since $\Ar$ is open and $\Fr$ is closed,
+it suffices to show that every generic $V\in\Ar$ lies in $\Fr$.
+
+\subsection{Moving the second column}
+Let $V\in\Ar$ be generic. For $t\ge 0$ put
+\[
+ a=v_1,\qquad b(t)=v_2+tv_3,\qquad V(t)=(a,b(t),v_3,\ldots,v_n),
+\]
+with the same sign $\eps$. Since $b(t)\wedge v_3=v_2\wedge v_3$, the only edge
+bivector that changes is $a\wedge b(t)$. The test of this edge against $(v_3,v_4)$
+does not change either. So the only tests that change are
+\[
+ [a\,b(t)\,v_j\,v_{j+1}]=[1\,2\,j\,j{+}1]+t\,[1\,3\,j\,j{+}1],
+ \qquad 4\le j\le n-1. \tag{4}
+\]
+The list in (2) does not change. So $V(t)\in\Ar$ as long as all numbers (4) are positive.
+
+It is enough to find a witness for $V(t)$ for some $t\ge 0$. In fact, if $W$ is a witness
+for $V(t)$, then adding $t$ times the second column of $W$ to the third column gives a
+witness for $V$. The relations carry over because
+$w_2 b(t)+w_3 v_3=w_2 v_2+(w_3+tw_2)v_3$. A maximal minor $\Delta_J$ of the new matrix
+equals $\Delta_J(W)$ or, if $3\in J$ and $2\notin J$,
+$\Delta_J(W)+t\,\Delta_{(J\setminus\{3\})\cup\{2\}}(W)$. So it is nonnegative, and
+the rank does not change.
+
+\subsection{No contact}
+Suppose first that $[1\,3\,j\,j{+}1]>0$ for all $j$ with $4\le j\le n-1$. Delete $v_2$.
+The shorter list $V'=(a,v_3,v_4,\ldots,v_n)$, with the same sign $\eps$, has one new edge
+$(a,v_3)$. The tests that involve this edge are the numbers $[1\,3\,j\,j{+}1]>0$.
+All other tests are tests of $V$. So $V'$ satisfies (1).
+
+To count its sign changes, project from the edge $(v_4,v_5)$ as in the proof of Lemma~6.
+For $V$ the images of $\eps v_1,\eps v_2,\eps v_3$ are consecutive. The two turns that
+lead from the first to the third have a sum in $(0,2\pi)$. Since
+$[4\,5\,1\,3]=[1\,3\,4\,5]>0$, this sum lies in $(0,\pi)$. So the total turn stays the
+same when $v_2$ is deleted, and $V'$ has $r$ sign changes. Hence $V'\in\Ar$ in
+$\Gr(4,n-1)$, and in particular $r\le n-5$. By induction $V'$ has a witness. Insert a
+zero column in second place to obtain a witness for $V$.
+
+\subsection{The first contact}
+Now suppose that $[1\,3\,j\,j{+}1]<0$ for some $j$ with $4\le j\le n-1$. Let $t_*>0$
+be the smallest $t$ for which one of the numbers (4) vanishes. By (G2) this happens
+for exactly one $j$. We fix this $j$ and put
+\[
+ b=b(t_*),\quad c=v_j,\quad d=v_{j+1},\quad L=(v_3,\ldots,v_{j-1}),\quad
+ R=(v_{j+2},\ldots,v_n).
+\]
+The list $L$ is not empty, and $R$ is empty if and only if $j=n-1$. In $V(t_*)$ we have
+$[a\,b\,c\,d]=0$, and all other tests (1) are positive.
+
+Since the test for this $j$ decreases, $[a\,v_3\,c\,d]<0$. On the other hand
+$[b\,v_3\,c\,d]>0$, because this is a test for the edges $(b,v_3)$ and $(c,d)$. The
+vectors $a,b$ are independent because $[a\,b\,v_3\,v_4]=[1\,2\,3\,4]>0$, and $c,d$ are
+independent as well. So $[a\,b\,c\,d]=0$ means that the planes $\langle a,b\rangle$ and
+$\langle c,d\rangle$ have a nonzero vector $I$ in common. It is not a multiple of $b$,
+because $b\notin\langle c,d\rangle$. We normalise it so that
+\[
+ I=a+ub=pc+qd. \tag{5}
+\]
+The wedge product with $v_3\wedge c\wedge d$ gives
+$0=[a\,v_3\,c\,d]+u\,[b\,v_3\,c\,d]$, so $u>0$. The wedge product with
+$a\wedge b\wedge v_3$ gives $p\,[a\,b\,v_3\,c]+q\,[a\,b\,v_3\,d]=0$. The two brackets
+are $[1\,2\,3\,j]$ and $[1\,2\,3\,j{+}1]$, which are nonzero by (G1). Since $I\ne 0$,
+both $p$ and $q$ are nonzero. Let $\sigma_p$ and $\sigma_q$ be their signs.
+
+For $x$ in $L$ or $R$ put $h_x=[b\,x\,c\,d]$. From (5) we get
+\[
+ [a\,x\,c\,d]=-u h_x,\qquad [a\,b\,c\,x]=q h_x,\qquad [a\,b\,d\,x]=-p h_x. \tag{6}
+\]
+Here $[a\,x\,c\,d]$ is a minor of $V$ up to sign, so $h_x\ne 0$ by (G1). Let $h_L$ and
+$h_R$ be the lists of the numbers $h_x$ for $x$ in $L$ and in $R$, in this order, and
+put $\ell=\var(h_L)$ and $m=\var(h_R)$, with $m=0$ if $R$ is empty.
+
+\begin{lemma}
+The numbers $p$ and $q$ have the same sign $\sigma$. Moreover $r=\ell+m+1$ and
+$(-1)^{\ell+1}=\sigma$, and if $R$ is not empty then $(-1)^{m+1}=\eps\sigma$.
+\end{lemma}
+\begin{proof}
+Each of the following positive tests of $V(t_*)$ gives the sign of one end of $h_L$
+or $h_R$. We use (6), and for the last two rows we suppose that $R$ is not empty.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Edges & Positive test & Consequence\\
+\midrule
+$(b,v_3),(c,d)$ & $[b\,v_3\,c\,d]=h_{v_3}$ & $h_L$ begins with $+$\\
+$(a,b),(v_{j-1},c)$ & $[a\,b\,v_{j-1}\,c]=-q h_{v_{j-1}}$ & $h_L$ ends with $-\sigma_q$\\
+$(a,b),(d,v_{j+2})$ & $[a\,b\,d\,v_{j+2}]=-p h_{v_{j+2}}$ & $h_R$ begins with $-\sigma_p$\\
+$(c,d),(v_n,\eps a)$ & $[c\,d\,v_n\,\eps a]=\eps u h_{v_n}$ & $h_R$ ends with $\eps$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Now let $t<t_*$ be close to $t_*$. Then $V(t)\in\Ar$, so all its lists (3) have $r$
+sign changes by Lemma~6. The entries that are nonzero at $t_*$ have the same signs
+at $t$, and $[a\,b(t)\,c\,d]>0$. So the edge $(c,d)$ with anchor $\eps b(t)$ has a list
+with the signs of
+\[
+ h_L,\quad h_R,\quad -\eps, \tag{7}
+\]
+where the last entry comes from $[c\,d\,\eps b(t)\,a]=-\eps[a\,b(t)\,c\,d]$. The
+edge $(a,b(t))$ with anchor $c$ has a list with the signs of
+\[
+ +,\quad qh_R,\quad \eps qh_L, \tag{8}
+\]
+where the first entry is $[a\,b(t)\,c\,d]$.
+
+Suppose that $R$ is not empty. Let $\delta=1$ if $\sigma_p\ne\sigma_q$ and $\delta=0$
+otherwise. In (7) there are $\ell$ sign changes in $h_L$, $\delta$ between $h_L$ and
+$h_R$, $m$ in $h_R$, and one at the end. In (8) there are $1-\delta$ sign changes
+between the first entry and $qh_R$, whose first sign is $-\sigma_p\sigma_q$. There is
+none between $qh_R$ and $\eps qh_L$, since $\eps\sigma_q$ is both the last sign of
+$qh_R$ and the first sign of $\eps qh_L$. So
+\[
+ r=\ell+m+1+\delta\qquad\text{and}\qquad r=\ell+m+1-\delta.
+\]
+Hence $\delta=0$, that is $\sigma_p=\sigma_q=\sigma$, and $r=\ell+m+1$. The first
+and last signs of $h_L$ and of $h_R$ now give $(-1)^\ell=-\sigma$ and
+$(-1)^m=-\sigma\eps$.
+
+Suppose that $R$ is empty. Then $c=v_{n-1}$ and $d=v_n$. We use the edge $(d,\eps a)$.
+Its test against $(v_{j-1},c)$ is $[v_{j-1}\,c\,d\,\eps a]=\eps u h_{v_{j-1}}>0$, so
+$h_L$ ends with $\eps$, and $\sigma_q=-\eps$ by the second row of the table.
+Its test against $(b,v_3)$ is
+$[d\,\eps a\,b\,v_3]=\eps[a\,b\,d\,v_3]=-\eps p h_{v_3}>0$, so $\sigma_p=-\eps$.
+Hence $\sigma_p=\sigma_q=\sigma$ with $\sigma=-\eps$. In (7) there are $\ell$ sign
+changes in $h_L$ and one at the end, so $r=\ell+1$. The first and last signs of
+$h_L$ give $(-1)^\ell=\eps=-\sigma$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,
+ contactedge/.style={blue!67!black,line width=1.2pt},
+ otheredge/.style={red!65!orange!83!black,dashed,line width=1.2pt}]
+ \foreach \side/\centre/\inner/\labt/\labb/\labv/\labw in {
+ -1/0/1.05/b/c/v_3/v_{j-1},
+ 1/0/1.05/a/d/v_n/v_{j+2},
+ -1/6.3/0.93/b/c/v_3/v_{j-1},
+ 1/7.4/0.93/{\eps a}/d/v_n/v_{j+2}}{
+   \begin{scope}[shift={(\centre,0)},xscale=\side]
+    \draw[black!73] (\inner,0.86) -- (2.05,1.02) (\inner,-0.86) -- (2.05,-1.02);
+    \draw[densely dotted,thick,black!70] (2.05,1.02) .. controls (2.57,.38) and (2.57,-.38) .. (2.05,-1.02);
+    \draw[contactedge] (\inner,.86) -- (0,0);
+    \draw[otheredge] (\inner,-.86) -- (0,0);
+    \fill (\inner,.86) circle (1.45pt) node[above] {$\labt$}
+          (\inner,-.86) circle (1.45pt) node[below] {$\labb$}
+          (2.05,1.02) circle (1.45pt) node[above] {$\labv$}
+          (2.05,-1.02) circle (1.45pt) node[below] {$\labw$};
+   \end{scope}
+ }
+ \foreach \cx/\ix in {0/I,6.3/{\sigma I},7.4/{\sigma I}}
+   \draw[fill=white,thick] (\cx,0) circle (2.2pt) node[above=1pt] {$\ix$};
+ \draw[->,thick] (2.88,0)--(3.55,0);
+ \node at (0,-1.72) {contact, $r=\ell+m+1$};
+ \node at (0,-2.13) {$n$ vectors};
+ \node at (5.2,-1.72) {$V_L\in \mathcal A_\ell$};
+ \node at (5.2,-2.13) {$j$ vectors};
+ \node at (8.5,-1.72) {$V_R\in \mathcal A_m$};
+ \node at (8.5,-2.13) {$n-j+2$ vectors};
+\end{tikzpicture}}
+\caption{The $n$-cycle at the first contact (left) and the two shorter cycles (right).
+At the contact the planes spanned by the edge $(a,b)$, solid, and the edge $(c,d)$,
+dashed, have the vector $I=a+ub=pc+qd$ in common. Dotted arcs stand for the remaining
+vectors. The picture shows only the cyclic order.}
+\end{figure}
+
+\subsection{The two shorter lists}
+Put
+\[
+ V_L=(b,v_3,\ldots,v_{j-1},c,\sigma I),\qquad
+ V_R=(\sigma I,d,v_{j+2},\ldots,v_n,\eps a),
+\]
+the second only if $R$ is not empty. See Figure~1. These lists have $j$ and $n-j+2$
+vectors, and both numbers lie between $4$ and $n-1$ when both lists are used. We
+extend $V_L$ with the sign $\sigma$ and $V_R$ with the sign $\eps\sigma$.
+
+\begin{lemma}
+$V_L\in \mathcal A_\ell$, and $V_R\in \mathcal A_m$ if $R$ is not empty.
+\end{lemma}
+\begin{proof}
+The edge bivectors of $V_L$ are
+\[
+ b\wedge v_3,\ldots,v_{j-1}\wedge c,\qquad c\wedge\sigma I=|q|\,c\wedge d,\qquad
+ \sigma I\wedge\sigma b=a\wedge b,
+\]
+and those of $V_R$ are
+\[
+ \sigma I\wedge d=|p|\,c\wedge d,\qquad d\wedge v_{j+2},\ldots,v_n\wedge\eps a,
+ \qquad \eps a\wedge(\eps\sigma)\sigma I=u\,a\wedge b.
+\]
+Up to positive factors they are edge bivectors of $V(t_*)$. In $V(t_*)$ all tests are
+positive except the one of $(a,b)$ against $(c,d)$. In $V_L$ and in $V_R$ the two edges
+that come from $(a,b)$ and $(c,d)$ share the vertex $\sigma I$, so they are not tested
+against each other. Any two disjoint edges of $V_L$ or of $V_R$ come from disjoint
+edges of $V(t_*)$. So both lists satisfy (1).
+
+By Lemma~6 it remains to count sign changes in one list (3) for each. In $V_L$ the
+edge $(c,\sigma I)$ with anchor $\sigma b$ has the entries
+$[c\,I\,b\,x]=q[c\,d\,b\,x]=q h_x$ for $x$ in $L$, up to a common sign. In $V_R$ the edge
+$(\sigma I,d)$ with anchor $\eps a$ has the entries
+$[I\,d\,a\,x]=p[c\,d\,a\,x]=-pu h_x$ for $x$ in $R$, up to a common sign.
+The numbers of sign changes are $\ell$ and $m$.
+\end{proof}
+By induction $V_L$ has a witness $P$, an $\ell\times j$ matrix. If $R$ is not empty,
+$V_R$ has a witness $Q$, an $m\times(n-j+2)$ matrix.
+
+\subsection{Gluing}
+Let $e_1,\ldots,e_n$ be the standard basis of $\R^n$, and put
+\[
+ U=e_1+u\,e_2,\qquad H=|p|\,e_j+|q|\,e_{j+1},\qquad F=U-\sigma H.
+\]
+Let $\widehat P_1,\ldots,\widehat P_\ell$ be the images of the rows of $P$ under the
+linear map $\R^j\to\R^n$ that takes the standard basis vectors, in their order, to
+\[
+ e_2,e_3,\ldots,e_{j-1},e_j,\sigma U.
+\]
+Let $\widehat Q_1,\ldots,\widehat Q_m$ be the images of the rows of $Q$ under the
+linear map $\R^{n-j+2}\to\R^n$ that takes the standard basis vectors to
+\[
+ \sigma U,e_{j+1},e_{j+2},\ldots,e_n,\eps e_1.
+\]
+Let $W$ be the matrix with the rows
+$F,\widehat P_1,\ldots,\widehat P_\ell,\widehat Q_1,\ldots,\widehat Q_m$, where the
+$\widehat Q_i$ are absent if $R$ is empty. By Lemma~10 it has $r$ rows.
+
+\begin{lemma}
+$W$ is a witness for $V(t_*)$.
+\end{lemma}
+\begin{proof}
+\emph{Relations.} The linear map $\R^n\to\R^4$ that takes $e_1,e_2$ to $a,b$ and $e_i$
+to $v_i$ for $i\ge 3$ takes $U$ to $I$ and $H$ to $|p|c+|q|d=\sigma I$. So it takes
+$F$ to $0$. It takes $\widehat P_i$ and $\widehat Q_i$ to the relations of $V_L$ and
+$V_R$ given by the rows of $P$ and $Q$, that is to $0$.
+
+\emph{Signs.} The maximal minors of $W$ are the coefficients of
+\[
+ F\wedge\widehat P_1\wedge\cdots\wedge\widehat P_\ell
+       \wedge\widehat Q_1\wedge\cdots\wedge\widehat Q_m
+\]
+in the basis of the products $e_J=e_{j_1}\wedge\cdots\wedge e_{j_r}$ with
+$j_1<\cdots<j_r$. Expand $\widehat P_1\wedge\cdots\wedge\widehat P_\ell$ and
+$\widehat Q_1\wedge\cdots\wedge\widehat Q_m$. The coefficients are maximal minors of
+$P$ and $Q$, so they are nonnegative. The product above is therefore a nonnegative
+combination of products $F\wedge\alpha\wedge\beta$. Here $\alpha$ is the product, in the
+given order, of $\ell$ of the vectors $e_2,\ldots,e_j,\sigma U$, and $\beta$ is the product,
+in the given order, of $m$ of the vectors $\sigma U,e_{j+1},\ldots,e_n,\eps e_1$.
+We show that every $F\wedge\alpha\wedge\beta$ is a nonnegative combination of the $e_J$.
+
+If $\beta$ contains the factor $\eps e_1$, move this last factor to the front.
+This gives the sign $\eps(-1)^{r-1}=1$, and
+$F\wedge\alpha\wedge\beta=e_1\wedge F\wedge\alpha\wedge\beta'$, where $\beta'$ is
+$\beta$ without its last factor. Multiplication by $e_1$ from the left takes nonnegative
+combinations of the $e_J$ to nonnegative combinations. So we may leave out this factor.
+
+Let $\alpha_0$ and $\beta_0$ be the products of the factors $e_i$ of $\alpha$ and of
+$\beta$. There are three cases.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Neither $\alpha$ nor $\beta$ contains $\sigma U$. Then $\alpha=\alpha_0$ has $\ell$
+factors, and $-\sigma(-1)^\ell=1$ by Lemma~10. So
+$F\wedge\alpha\wedge\beta=U\wedge\alpha_0\wedge\beta_0+
+\alpha_0\wedge H\wedge\beta_0$.
+\item Exactly one of them contains $\sigma U$. Since $U\wedge U=0$,
+\[
+ F\wedge\alpha\wedge\beta=F\wedge\alpha_0\wedge\sigma U\wedge\beta_0
+ =-H\wedge\alpha_0\wedge U\wedge\beta_0=U\wedge\alpha_0\wedge H\wedge\beta_0.
+\]
+\item Both contain $\sigma U$. Then the product is $0$.
+\end{itemize}
+The factors of $\alpha_0$ are vectors $e_i$ with $2\le i\le j$ in increasing order,
+and those of $\beta_0$ are vectors $e_i$ with $j+1\le i\le n$ in increasing order.
+Also $U$ is a positive combination of $e_1,e_2$, and $H$ of $e_j,e_{j+1}$. So the
+products on the right are nonnegative combinations of the $e_J$.
+
+\emph{Rank.} Some maximal minor of $P$ that avoids the last column is positive.
+Otherwise a nonzero combination of the rows of $P$ would be a multiple of the last
+basis vector, and the relations of $V_L$ would give $I=0$. In the same way some
+maximal minor of $Q$ that avoids both the first and the last column is positive when
+$Q$ is present. Otherwise the relations of $V_R$ would give a linear relation between
+$I$ and $a$, but $a\wedge I=u\,a\wedge b\ne 0$. For a witness with zero rows the
+empty minor is $1$. The corresponding product $F\wedge\alpha_0\wedge\beta_0$ contains
+$e_1\wedge\alpha_0\wedge\beta_0$ with coefficient $1$. So $W$ has a positive maximal
+minor.
+\end{proof}
+
+Since $V(t_*)$ has a witness, so does $V$, and $V\in\Fr$. This completes the induction
+and the proof of Proposition~9, and with Proposition~8 the second proof of Theorem~1.
+
+\begin{remark}
+The proof gives a terminating construction for rational input. At the root of the
+recursion, and at any nongeneric child of positive witness rank, let $X$ be the
+current four-row matrix of length $N$ and flip count $f$. Choose a rational
+$N\times N$ matrix $T$ with all minors positive such that $XT$ is generic and still
+belongs to $\mathcal A_f$. Such $T$ exist arbitrarily close to the identity. Indeed, Lemma~3
+and openness give a nonempty open set of real candidates before imposing genericity.
+The map $T\mapsto XT$ is surjective and linear since $X$ has rank four. Hence its
+image of that open set is open and meets the generic locus of Section~4.1. The
+resulting set of admissible $T$ is open and contains a rational matrix. For rational
+$X$ we may enumerate rational matrices by increasing height and check the finite
+conditions exactly.
+
+Apply the generic step to $XT$. If it returns a witness $W$, use $WT^{\mathsf T}$
+for the original $X$ before gluing or inserting a zero column. Indeed,
+$X(WT^{\mathsf T})^{\mathsf T}=XTW^{\mathsf T}=0$, and Cauchy--Binet gives positive
+maximal minors. A rank-zero request needs no perturbation. Every generic step
+reduces the length in each child, so these local searches and the recursion terminate.
+
+This gives a positive $r$-plane $C$ orthogonal to $V$. Apply the same procedure
+independently to $VD$ to obtain a positive $s$-plane $B$. Then $Z=(BD)^\perp$ is a
+positive $(r+4)$-plane containing $V$. All steps can use exact rational arithmetic.
+The experiments of Section~7 use random perturbations. The enumeration above
+provides a deterministic termination argument independent of the success of any
+particular random choice.
+\end{remark}
+
+\begin{remark}
+The splitting corresponds to the factorization of the boundary $[1\,2\,j\,j{+}1]=0$
+of the amplituhedron in [1, \S6, (6.6)--(6.7)]. There the external data are positive,
+and this positivity is used to determine signs. Here no positive matrix is given,
+since its existence is to be proved. Lemma~10 replaces it by counting the same number
+$r$ in two ways.
+\end{remark}
+
+\section{Consequences}
+
+\subsection{A description by sign variation}
+
+\begin{corollary}
+Let \(V\) be a four-plane in \(\R^n\), and let \(0\le r\le n-4\).
+The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+\item \(V\in\Ar\).
+\item \(r\le\var(x)\le\vmax(x)\le r+3\) for every nonzero \(x\in V\).
+\item \(V=Z\cap C^\perp\) for some positive \((r+4)\)-plane \(Z\)
+and some positive \(r\)-plane \(C\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{(a) implies (c).}
+By Theorem~1 we can choose positive planes \(C\) and \(Z\) of the stated
+dimensions with \(V\subseteq Z\cap C^\perp\).
+A nonzero \(x\in C\cap Z^\perp\) would satisfy
+\(\vmax(x)\le r-1\) and \(\var(x)\ge r+4\) by Lemma~4(c).
+Thus \(C\cap Z^\perp=0\), so \(C+Z^\perp\) has dimension \(n-4\).
+Its orthogonal complement \(Z\cap C^\perp\) has dimension four and hence equals \(V\).
+
+\emph{(c) implies (b).} Apply Lemma~4(c) to \(C\) and \(Z\).
+
+\emph{(b) implies (a).}
+The case \(n=4\) is immediate. Suppose \(n\ge5\) and put
+\(e(x)=\vmax(x)-\var(x)\) for \(0\ne x\in V\). By hypothesis \(e(x)\le3\).
+The contributions to \(e(x)\) from the runs of zeros in \(x\) add independently.
+A run of \(z\) zeros at either end contributes \(z\).
+Between nonzero entries of equal signs it contributes
+\(2\lfloor(z+1)/2\rfloor\), and between entries of opposite signs
+it contributes \(2\lfloor z/2\rfloor\).
+
+\smallskip
+\noindent\emph{Step 1. No bracket in (1) vanishes.}
+Otherwise some nonzero \(x\in V\) vanishes on two disjoint pairs
+of cyclic neighbours \(i,i+1\) and \(j,j+1\).
+If neither pair is \(\{n,1\}\), the pairs lie in two runs of length
+at least two or in one run of length at least four. Either case gives \(e(x)\ge4\).
+If one pair is \(\{n,1\}\), the initial and final runs contribute at least
+two in total. The second pair either contributes at least two in a separate
+run or brings the combined length of the end runs to at least four.
+Again \(e(x)\ge4\), a contradiction.
+
+\smallskip
+\noindent\emph{Step 2. Condition (b) is invariant under twisted rotation.}
+Give the zeros of \(x\) arbitrary signs. Condition (b) says that every
+resulting sign sequence has between \(r\) and \(r+3\) changes.
+The rotation
+\[
+ (x_1,\ldots,x_n)\longmapsto(x_2,\ldots,x_n,\eps x_1)
+\]
+removes one comparison and adds one. With \(r\) changes the product of
+the first and last signs is \((-1)^r=-\eps\), so the new comparison adds a
+change. With \(r+3\) changes the product is \(\eps\), so the new comparison
+adds none. The count therefore stays in the required interval.
+The rotation transports all assignments of signs bijectively, and its
+\(n\)-th power is multiplication by \(\eps\).
+
+\smallskip
+\noindent\emph{Step 3. All brackets in (1) have the same sign.}
+Fix the first edge and use Step~2 to take \(i=1\). For \(4\le j\le n-1\),
+the vector \(x=([1\,2\,j\,l])_{l=1}^n\) lies in \(V\) by linearity in
+the last column. It vanishes at \(1,2,j\) and is nonzero at \(j-1,j+1\)
+by Step~1. The initial zeros contribute at least two to \(e(x)\).
+If \(x_{j-1}\) and \(x_{j+1}\) had equal signs, the zero at \(j\)
+would contribute two more. They therefore have opposite signs, so
+\([1\,2\,j{-}1\,j]\) and \([1\,2\,j\,j{+}1]\) have the same sign.
+For each fixed edge, all tests against disjoint edges thus have one sign.
+Interchanging the two edge pairs preserves the determinant.
+For \(n\ge5\), any two adjacent edges have a third edge disjoint from both,
+so the sign is independent of the fixed edge. Orient \(V\) to make it positive.
+
+\smallskip
+\noindent\emph{Step 4. The count is \(r\).}
+The vector \(x=([1\,2\,3\,l])_{l=1}^n\in V\) has fourth entry
+\([1\,2\,3\,4]>0\). Its three initial zeros contribute three to \(e(x)\).
+Hence \(r\le\var(x)\le\vmax(x)-3\le r\), which proves (2).
+\end{proof}
+
+\subsection{Amplituhedron-like geometries}
+
+Dian and Heslop [3] study amplituhedron-like geometries with arbitrary
+flip number \(f\). Consider their tree-level problem for \(m=4\) and
+maximal \(k=n-4\). The external matrix is invertible, so a change of
+coordinates makes it the identity. In these coordinates the brackets
+\(\langle Y\,i\,j\,k\,l\rangle\) for \(Y=V^\perp\) are the minors
+\([i\,j\,k\,l]\) of \(V\) up to a common nonzero factor. Choosing the
+orientation to give the prescribed bracket sign and then forgetting it
+identifies the region in [3, (3.6)] with the set of \(V^\perp\) for
+\(V\in\mathcal A_f\).
+
+In the second description [3, (3.29)], \(Y\) is spanned by a positive
+\(f\)-plane \(C_1\) and an \((n-4-f)\)-plane \(C_2\) for which \(C_2D\)
+is positive. The prescribed sign of the first block in [3, (3.29)]
+fixes a basis orientation, which does not change the underlying plane.
+Dian and Heslop prove inclusion in the first region and
+verify the converse for \(n=6\), \(f=1\) [3, \S5.1].
+
+\begin{corollary}
+At tree level, for \(m=4\) and \(k=n-4\), the two descriptions agree
+as sets of unoriented planes. More precisely, for \(f=r\) and
+\(s=n-4-r\),
+\[
+ V\in\Ar\quad\Longleftrightarrow\quad V^\perp=C\oplus BD
+\]
+for some positive \(r\)-plane \(C\) and positive \(s\)-plane \(B\).
+\end{corollary}
+
+\begin{proof}
+By Corollary~15 and its proof, \(V\in\Ar\) is equivalent to
+\(V^\perp=C\oplus Z^\perp\) with \(C\) positive of dimension \(r\)
+and \(Z\) positive of dimension \(r+4\).
+Lemma~4(b) identifies these \(Z^\perp\) with the planes \(BD\) for
+positive \(s\)-planes \(B\).
+\end{proof}
+
+The other values of \(m\) and the loop version of the conjecture in [3]
+are outside the scope of this corollary.
+
+\subsection{Fixed external data}
+
+We return to the map \(\Phi_Z(C)=Z\cap C^\perp\) of Section~1.
+For \(C\) nonnegative and \(Z\) positive as in Theorem~2,
+a nonzero \(x\in C\cap Z^\perp\) would satisfy both
+\(\var(x)\le r-1\) and \(\var(x)\ge r+4\) by Lemma~4.
+The intersection is therefore zero, which proves the dimension and
+continuity assertions used in defining \(\Phi_Z\).
+
+\begin{proof}[Proof of Theorem~2]
+If \(V\in\Ar(Z)\), Theorem~1(i) gives a positive \(r\)-plane
+\(C\subseteq V^\perp\). Then \(V\subseteq\Phi_Z(C)\) and both planes
+have dimension four. Conversely, \(\Phi_Z(C)\in\Ar(Z)\) for positive
+\(C\) by Corollary~15. This proves the first equality. Continuity gives
+the second because \(\Gr_{\ge0}(r,n)\) is compact and is the closure of
+\(\Gr_{>0}(r,n)\).
+
+Since \(\Ar\) is open, \(\Ar(Z)\) lies in the interior. Suppose an
+interior point \(V\) lies outside \(\Ar\). Every nonzero \(x\in V\)
+satisfies \(\vmax(x)\le r+3\) because \(V\subseteq Z\), so
+Corollary~15 gives a nonzero \(x\in V\) with \(\var(x)\le r-1\).
+Any \(r+4\) coordinate functionals on \(Z\) are independent. Thus
+\(x\) has at most \(r+3\) zeros, and we can perturb their coordinates
+independently within \(Z\) while preserving the signs of the other entries.
+Give each run of zeros the sign of one neighbouring nonzero entry.
+This yields \(x'\in Z\) arbitrarily close to \(x\) with no zeros and
+\(\vmax(x')=\var(x')=\var(x)\le r-1\).
+Replacing \(x\) by \(x'\) in a basis of \(V\) gives four-planes
+\(V'\subseteq Z\) arbitrarily close to \(V\).
+By Lemma~4(d), no nonnegative \(r\)-plane is orthogonal to \(x'\).
+Consequently \(V'\notin\Phi_Z(\Gr_{\ge0}(r,n))\), contrary to interiority.
+\end{proof}
+
+For the $m=2$ antecedent of the closure equality, see Parisi, Sherman-Bennett
+and Williams [12, Theorem~5.1 and Corollary~5.3]. For $m=4$ this equality
+is the momentum-twistor part of [5, (8.34)].
+The second proof of Theorem~1 gives a derivation independent of tilings.
+The inclusion of \(\Phi_Z(\Gr_{>0}(r,n))\) in the interior is known for
+every \(m\) [7, Proposition~9.1 of the arXiv version]. For background on the sign-flip description, see also [11, \S4.2].
+
+\begin{corollary}
+For any positive \((r+4)\)-plane \(Z\),
+\[
+ \Phi_Z\bigl(\Gr_{\ge0}(r,n)\bigr)
+ =\{V\in\Gr(4,Z):\vmax(x)\ge r\text{ for every }0\ne x\in V\}.
+\]
+This answers [9, Problem~3.17] affirmatively for \(m=4\).
+\end{corollary}
+
+\begin{proof}
+The forward inclusion follows from Lemma~4(d).
+Conversely, let \(V\) be a four-plane in the set on the right. For all
+sufficiently small \(t>0\), the plane \(Z_t=ZS_t^{-1}\) is positive and
+contains \(V_t=VS_t^{-1}\). If \(0\ne y\in V_t\), then \(0\ne yS_t\in V\),
+so by Lemma~4(e) and the positivity of \(Z_t\),
+\[
+ r\le\vmax(yS_t)\le\var(y)\le\vmax(y)\le r+3.
+\]
+By Corollary~15, \(V_t\in\Ar\) and some positive \(r\)-plane \(C_t\)
+is orthogonal to \(V_t\). Symmetry of \(S_t\) gives \(C_tS_t^{-1}\perp V\).
+By compactness, along a sequence \(t\to0\) the planes \(C_t\) converge
+to a nonnegative \(r\)-plane \(C\). The planes \(C_tS_t^{-1}\) have
+the same limit, so \(C\perp V\). Thus \(V=\Phi_Z(C)\).
+\end{proof}
+
+
+\subsection{Transfer of tilings}
+
+A positroid cell in \(\Gr_{\ge0}(r,n)\) consists of all planes with a
+prescribed collection of positive maximal minors and all remaining
+maximal minors zero, provided this locus is nonempty. By Postnikov's
+work each such cell is homeomorphic to an open ball, see [6, \S1].
+
+\begin{proposition}
+Let \(\mathcal P\) be a finite collection of \(4r\)-dimensional positroid
+cells in \(\Gr_{\ge0}(r,n)\). Suppose that for every positive
+\((r+4)\)-plane \(Z\), the map \(\Phi_Z\) is injective on each
+\(\Pi\in\mathcal P\), the images \(\Phi_Z(\Pi)\) are pairwise disjoint,
+and their union is dense in \(\Phi_Z(\Gr_{\ge0}(r,n))\).
+For \(\Pi\in\mathcal P\) put
+\[
+ R_\Pi=\{(C,V)\in\Pi\times\Ar:V\perp C\},\qquad
+ A_\Pi=\{V\in\Ar:V\perp C\text{ for some }C\in\Pi\}.
+\]
+Then each projection \(R_\Pi\to A_\Pi\) is a homeomorphism, the sets
+\(A_\Pi\) are pairwise disjoint, and their union is dense in \(\Ar\).
+Thus \(\mathcal P\) gives an \(R_3\)-tiling of \(\Ar\) in the sense
+of [5, Definition~7.7 and (8.31)].
+\end{proposition}
+
+\begin{proof}
+Either proof of Theorem~1 may be used here. Fix \(V\in\Ar\). Theorem~1(ii) gives a positive \((r+4)\)-plane
+\(Z\supseteq V\). For every \(C\in\Gr_{\ge0}(r,n)\),
+\[
+ V\perp C\quad\Longleftrightarrow\quad\Phi_Z(C)=V,
+\]
+since \(\dim\Phi_Z(C)=4\). The hypotheses for this \(Z\) give at most
+one such \(C\) in the union of the cells. This proves injectivity of
+each projection and disjointness of the \(A_\Pi\).
+Moreover \(V\in\Ar(Z)\subseteq\Phi_Z(\Gr_{\ge0}(r,n))\) by
+Theorem~2. Choose \(V_i\in\Phi_Z(\Pi_i)\) tending to \(V\), with
+\(\Pi_i\in\mathcal P\). Openness of \(\Ar\) gives \(V_i\in A_{\Pi_i}\)
+for all sufficiently large \(i\), proving density.
+
+The space \(R_\Pi\) is open in the Grassmann bundle over \(\Pi\)
+with fibre \(\Gr(4,C^\perp)\) at \(C\). Hence it is a manifold of
+dimension
+\[
+ 4r+4(n-r-4)=4(n-4)=\dim\Gr(4,n).
+\]
+Its projection to \(\Gr(4,n)\) is continuous and injective, so
+invariance of domain gives a homeomorphism onto its image \(A_\Pi\).
+
+The definition in [5] also requires full \(2\)-independence of every
+plane in each cell. Fix any positive \(Z\) as above.
+Since \(\dim\Pi=4r=\dim\Gr(4,Z)\), invariance of domain makes
+\(\Phi_Z(\Pi)\) open in \(\Gr(4,Z)\). Theorem~2 places it in
+\(\Ar(Z)\). Each \(C\in\Pi\) is therefore orthogonal to a plane in
+\(\Ar\) and is fully \(2\)-independent by [5, Remark~8.17].
+\end{proof}
+
+\begin{corollary}
+The BCFW tilings of the ambient amplituhedra in [5, Corollary~8.19
+and Theorem~7.8] follow from the BCFW tilings for all positive external
+data in [4, Theorem~13.3], the second proof of Theorem~1 and
+[5, Corollary~8.18].
+\end{corollary}
+
+\begin{proof}
+We specify the indexing in the correspondence used in
+[5, Remarks~1.16 and 8.26]. The momentum rank in [5] is \(k=r+2\).
+For a graph in [5, Definition~7.1] with bounded affine permutation \(f\),
+the momentum-twistor cell has label
+\[
+ \ddot f(i)=f(i-1)-1\qquad(i\in\mathbb Z)
+\]
+by [5, (3.7)]. Its average displacement is \(k-2=r\), the rank
+denoted by \(k\) in [4]. In graph terms the local correspondence is
+[4, Remark~6.9 and Figure~13]. Applying inverse T-duality twice to
+the BCFW product gives the momentum bridge. In the convention of [12, proof of Proposition~8.1] a single
+T-duality acts by $(Tf)(i)=f(i-1)$. Thus
+$\ddot f(i)=(T^2 f)(i+1)-1$, a single cyclic relabelling of the
+entire collection.
+
+Here is how the ranges in the two recursions agree. Cyclic shifts and
+reflection of a collection are allowed in [4, Definition~13.2], so we
+may use the black-white bridge convention at each step
+[5, Remarks~7.2--7.3]. In a product term let
+\[
+ b=n_L-1,\qquad n_R=n-b+1,\qquad
+ r_L=k_L-2,\qquad r_R=k_R-2.
+\]
+For \(n_R\ge4\), the rules (BCFW1)--(BCFW3) in [5, Definition~7.1]
+give precisely
+\[
+ r_L+r_R+1=r,\qquad
+ b_{\min}\le b\le n-3-r_R,\qquad
+ b_{\min}=
+ \begin{cases}
+  2 & r_L=0,\\
+  r_L+3 & r_L>0.
+ \end{cases}
+\]
+Indeed \(n_L=3\) forces \(k_L=2\) and gives \(b=2\), while for
+\(n_L\ge4\) one has \(n_L\ge r_L+4\). The upper bound comes from
+\(n_R\ge r_R+4\). These are the two child sizes and the product range
+of [4, Notations~6.1 and 13.1]. The remaining branch \(n_R=3\) has
+\(k_R=1\) and \((k_L,n_L)=(k,n-1)\). It is the zero-column insertion
+term \(\operatorname{pre}_d\) of [4, Definition~13.2], with \(d=n-1\)
+in that labelling. The endpoint collections \(r=0\) and \(n=r+4\)
+each consist of a single cell. Thus the recursion on pairs of child
+collections gives the BCFW collections to which [4, Theorem~13.3]
+applies, as stated in [5, Remark~1.16].
+
+By [4, Definitions~3.12, 3.13 and Theorem~13.3] these cells tile for
+every positive \(Z\). In the orthogonal coordinates of
+[9, Lemma~3.10 and Proposition~3.12], the tiling conditions are precisely
+the hypotheses of Proposition~18. Applying it to the cells labelled
+by \(\ddot f\) gives [5, Corollary~8.19]. The original graphs are
+fully \(2\)-separated by [5, Lemma~7.5], so the T-duality of
+[5, Corollary~8.18] transfers the tiling back to the ambient momentum
+amplituhedron, giving [5, Theorem~7.8].
+\end{proof}
+
+It is specifically the recovery of these tilings in Corollary~19 that requires the induction of Section~4. The first proof of
+Theorem~1 starts with [5, Corollary~8.19] and would be circular here.
+The proof of [5, Corollary~8.18] is independent of [5, Theorem~7.8].
+The argument thus gives the direction discussed in [5, Remark~8.26].
+It requires the same collection to tile for every positive \(Z\), since
+the choice of \(Z\) in Proposition~18 depends on \(V\).
+
+\section{A worked example}
+
+Let \(n=8\) and take
+\[
+ V=\begin{pmatrix}
+ 1& 0&0&-1&0& 1&-1&-2\\
+ 0& 1&0&-2&0& 1&-1&-1\\
+ 0& 0&0&-1&1&-1&-1& 2\\
+ 0&-1&1&-1&0& 0&-1& 1
+ \end{pmatrix}.
+\]
+All twenty edge tests in (1) are positive. The list in (2) is
+\((1,-1,1,1,-2)\), so \(r=3\), \(\eps=1\) and \(s=1\).
+This example fails both genericity conditions of Section~4.1.
+The vanishing ordered four-minors are exactly
+\[
+ [1\,2\,5\,8]=[2\,3\,4\,7]=[2\,3\,6\,8]
+ =[3\,5\,6\,7]=[4\,5\,6\,8]=0,
+\]
+so (G1) fails. The moving tests (4) for \(j=4,5,6,7\) are, in order,
+\[
+ 3-2t,\qquad 1-t,\qquad 3-2t,\qquad 4-3t.
+\]
+The tests for \(j=4,6\) vanish together at \(t=3/2\), violating (G2).
+The first contact is nevertheless unique. At \(t_*=1\) the tests are
+\((1,0,1,1)\), so \(j=5\).
+
+We check directly the nonvanishing conditions used in the split.
+Here \(a=v_1\), \(b=v_2+v_3\), \(c=v_5\), \(d=v_6\), and
+\[
+ [1\,2\,3\,5]=-1,\qquad [1\,2\,3\,6]=1,\qquad
+ I=a+b=c+d,\qquad u=p=q=\sigma=1.
+\]
+The lists \(h_L=(1,-1)\) and \(h_R=(-1,1)\) have no zero entries.
+Thus \(\ell=m=1\) and \(r=\ell+m+1\). The five columns of
+\(V_L=(b,v_3,v_4,v_5,I)\) sum to zero, as do the five columns of
+\(V_R=(I,v_6,v_7,v_8,a)\). We may take \(P=Q=(1,1,1,1,1)\).
+The glued matrix has rows
+\[
+ e_1+e_2-e_5-e_6,\qquad
+ e_1+2e_2+e_3+e_4+e_5,\qquad
+ 2e_1+e_2+e_6+e_7+e_8.
+\]
+Adding the second column to the third gives the witness
+\[
+ W=\begin{pmatrix}
+ 1&1&1&0&-1&-1&0&0\\
+ 1&2&3&1& 1& 0&0&0\\
+ 2&1&1&0& 0& 1&1&1
+ \end{pmatrix},\qquad VW^{\mathsf T}=0.
+\]
+Of its \(56\) maximal minors, \(49\) are positive and seven vanish.
+A strictly positive \(3\)-plane orthogonal to \(V\) is the row space of
+\[
+ C=\begin{pmatrix}
+ 4&2&1&0&-2& 1& 1& 2\\
+ 0&2&3&1& 0&-2&-1&-1\\
+ 1&1&2&1& 3& 3& 1& 1
+ \end{pmatrix}.
+\]
+Indeed \(VC^{\mathsf T}=0\) and the maximal minors of \(C\) are integers
+between \(1\) and \(47\).
+
+For Theorem~1(ii) we need a positive line orthogonal to \(VD\).
+Equivalently we seek a vector in \(V^\perp\) with strictly alternating
+signs. One such vector is
+\[
+ y=(-1,1,-2,3,-3,1,-5,1).
+\]
+It follows that \(V\) lies in the positive \(7\)-plane \(y^\perp\).
+An explicit completion whose first four rows are the given rows is
+\[
+ \begin{pmatrix}
+ 1& 0&0&-1&0& 1&-1&-2\\
+ 0& 1&0&-2&0& 1&-1&-1\\
+ 0& 0&0&-1&1&-1&-1& 2\\
+ 0&-1&1&-1&0& 0&-1& 1\\
+ 1& 1&0& 0&0& 0& 0& 0\\
+ 1& 0&0& 0&0& 1& 0& 0\\
+ 1& 0&0& 0&0& 0& 0& 1
+ \end{pmatrix}.
+\]
+In lexicographic order of the column sets, its maximal minors are
+\(1,5,1,3,3,2,1,1\).
+
+
+\section{Computer checks}
+
+The accompanying program \texttt{completion\_checks.py} implements the construction of Section~4 using exact integer arithmetic. For each input it constructs matrices $C$ and $Z$, verifies $VC^{\mathsf T}=0$, checks that the first four rows of $Z$ are the given rows of $V$, and tests every ordered maximal minor of $C$ and $Z$ for strict positivity. It also verifies the worked example separately.
+
+The program checks the local nonvanishing conditions required for each split. It allows unrelated vanishing minors and ties after the first contact, as in Section~6. For a perturbation it uses a positive scalar multiple of $L\operatorname{diag}(w)L^{\mathsf T}$, where $L_{ij}=\binom{i}{j}q^{j-i}$ for $0\le j\le i<n$ and $L_{ij}=0$ for $j>i$. The weights are positive integers. The lower Pascal matrix is totally nonnegative, as follows by successive adjacent row additions starting with the identity. Its minors on any $d$ rows and the first $d$ columns are positive by the Vandermonde formula. Positive diagonal scalings preserve these properties, so Cauchy--Binet gives strict positivity of every minor of the perturbation. The implementation allows forty trials per search and aborts on exhaustion. The termination proof in Remark~13 uses unrestricted rational enumeration.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\centering
+\small
+\begin{tabular}{@{}lr@{\qquad}rrrr@{}}
+\toprule
+Family & $n$ & Inputs & Contacts & $\ell,m>0$ & Final minors\\
+\midrule
+Exhaustive & 5 & 32 & 32 & 0 & 192\\
+           & 6 & 4,294 & 8,588 & 0 & 51,528\\
+           & 7 & 50,652 & 151,956 & 0 & 1,418,256\\
+           & 8 & 10 & 40 & 0 & 560\\
+\addlinespace
+Seeded walks & 9 & 1,200 & 6,000 & 232 & 152,800\\
+             & 10 & 1,400 & 8,400 & 442 & 339,200\\
+             & 11 & 1,600 & 11,200 & 652 & 726,400\\
+\midrule
+Total & & 59,188 & 186,216 & 1,326 & 2,688,936\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\textbf{Table 1.} A contact is a split in the recursion for either $V$ or $VD$. The fifth column counts contacts with both child ranks positive. The last column counts only the final minors of $C$ and $Z$, including the empty minor for rank zero.
+\end{minipage}
+\end{center}
+
+The exhaustive family consists of all admissible integer matrices $[I_4\mid X]$ with entries of $X$ in $[-2,2]$ for $n=5,6,7$ or $[-1,1]$ for $n=8$. The list in (2) contains a zero in $17{,}182$ cases. For each $n=9,10,11$ and $0\le r\le n-4$, a seeded walk records $200$ states. Column $i+1$ of the starting matrix consists of the coefficients of degrees $r$ through $r+3$ in $(1-z)^i(1+z)^{n-1-i}$, up to a common orientation choice for the rows. Each proposal changes a uniformly chosen entry by $1$ or $-1$ and is accepted if the result stays in $\Ar$. We record one state every twelve proposals. All construction checks passed.
+
+A separate test compared (a) and (b) of Corollary~15 on all $391{,}250$ matrices in the boxes for $n=5,6$, including inadmissible matrices. The two tests agreed in every case, with $4{,}326$ admissible matrices. To test the lower variation bound, intersect $V$ with each closed coordinate orthant. Each extreme ray of such a cone vanishes on three independent coordinate functionals on $V$, hence is represented up to scale by a vector $([i\,j\,k\,l])_{l=1}^n$. Every nonzero vector in the cone is a nonnegative sum of such rays. The nonzero signs of each contributing ray form a subsequence of those of the vector. It therefore suffices to check the lower bound on nonzero triple contractions. Apply the same test to $VD$ and use Lemma~4(a) for the upper bound. These finite computations are independent checks of the arguments.
+
+\section*{Scope and use of AI}
+\noindent\textbf{Scope.} The results concern the tree level and $m=4$. We leave open the loop case, other values of $m$, Question~8.25(1) of [5], and transfer from a tiling known for only one $Z$. Section~3 uses [5]. The independent proof in Section~4 gives Theorems~1 and~2 and Corollaries~15--17 without [4] or [5]. Corollary~19 uses both [4] and [5].
+
+\smallskip
+\noindent\textbf{Use of AI.} Under the author's direction, ChatGPT assisted with the arguments, literature comparison, software and text. Claude checked and extended the draft. ChatGPT then rebuilt the manuscript and reimplemented the checks. This preprint awaits specialist review.
+
+\newcommand{\arxivlink}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{a1} N. Arkani-Hamed, H. Thomas and J. Trnka, \emph{Unwinding the amplituhedron in binary}, J. High Energy Phys. \textbf{2018} (2018), no. 1, 016. \arxivlink{1704.05069}.
+\bibitem{a2} N. Arkani-Hamed and J. Trnka, \emph{The amplituhedron}, J. High Energy Phys. \textbf{2014} (2014), no. 10, 030. \arxivlink{1312.2007}.
+\bibitem{a3} G. Dian and P. Heslop, \emph{Amplituhedron-like geometries}, J. High Energy Phys. \textbf{2021} (2021), no. 11, 074. \arxivlink{2106.09372}.
+\bibitem{a4} C. Even-Zohar, T. Lakrec, M. Parisi, M. Sherman-Bennett, R. Tessler and L. Williams, \emph{Cluster algebras and tilings for the $m=4$ amplituhedron}, \arxivlink{2310.17727v3} (2026).
+\bibitem{a5} P. Galashin, \emph{Amplituhedra and origami, I: tree level}, \arxivlink{2410.09574v3} (2026).
+\bibitem{a6} P. Galashin, S. N. Karp and T. Lam, \emph{The totally nonnegative Grassmannian is a ball}, Adv. Math. \textbf{397} (2022), 108123. \arxivlink{1707.02010}.
+\bibitem{a7} P. Galashin and T. Lam, \emph{Parity duality for the amplituhedron}, Compos. Math. \textbf{156} (2020), no. 11, 2207--2262. \arxivlink{1805.00600}.
+\bibitem{a8} S. N. Karp, \emph{Sign variation, the Grassmannian, and total positivity}, J. Combin. Theory Ser. A \textbf{145} (2017), 308--339. \arxivlink{1503.05622}.
+\bibitem{a9} S. N. Karp and L. K. Williams, \emph{The $m=1$ amplituhedron and cyclic hyperplane arrangements}, Int. Math. Res. Not. IMRN \textbf{2019} (2019), no. 5, 1401--1462. \arxivlink{1608.08288}.
+\bibitem{a10} T. Lam, \emph{The amplituhedron is a ball}, \arxivlink{2612.04015} (2026).
+\bibitem{a11} E. Mazzucchelli, \emph{Positive singularities and volumes in scattering amplitudes}, \arxivlink{2608.15606} (2026).
+\bibitem{a12} M. Parisi, M. Sherman-Bennett and L. K. Williams, \emph{The $m=2$ amplituhedron and the hypersimplex: signs, clusters, tilings, Eulerian numbers}, Commun. Amer. Math. Soc. \textbf{3} (2023), 329--399. \href{https://doi.org/10.1090/cams/23}{doi:10.1090/cams/23}. \arxivlink{2104.08254v6}.
+\end{thebibliography}
+\end{document}
